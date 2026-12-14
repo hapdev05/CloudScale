@@ -21,6 +21,12 @@ resource "aws_launch_template" "app" {
   instance_type = var.instance_type
   key_name      = "cloudautoscale-key"
 
+  # Detailed monitoring: EC2 gửi CPUUtilization mỗi 1 phút (mặc định 5 phút),
+  # để alarm period 60s có dữ liệu thật và biểu đồ CloudWatch cập nhật kịp khi demo.
+  monitoring {
+    enabled = true
+  }
+
   network_interfaces {
     associate_public_ip_address = true
     security_groups             = [aws_security_group.ec2_sg.id]
